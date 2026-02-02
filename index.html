@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prueba Lector PDF / CBR (imágenes)</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>📚 Prueba de Lector</h1>
+        <p class="sub">
+          PDF (iframe) + CBR simulado (imágenes). Ideal para probar rápido en StackBlitz/Vite.
+        </p>
+      </header>
+
+      <nav class="tabs">
+        <button id="tabPdf" class="tab active" type="button">📄 PDF</button>
+        <button id="tabImg" class="tab" type="button">🖼️ CBR (Imágenes)</button>
+      </nav>
+
+      <!-- SECCIÓN PDF -->
+      <section id="sectionPdf" class="panel">
+        <h2>📄 Lector de PDF</h2>
+        <p class="hint">
+          Selecciona un archivo PDF y se mostrará aquí mismo.
+        </p>
+
+        <div class="controls">
+          <label class="file">
+            <input id="pdfInput" type="file" accept="application/pdf" />
+            <span>Seleccionar PDF</span>
+          </label>
+
+          <button id="clearPdf" class="btn" type="button">Limpiar</button>
+        </div>
+
+        <div class="viewerWrap">
+          <iframe id="pdfViewer" class="pdfViewer" title="Visor PDF"></iframe>
+          <div id="pdfEmpty" class="empty">
+            Aquí aparecerá tu PDF 👀
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN IMÁGENES (CBR SIMULADO) -->
+      <section id="sectionImg" class="panel hidden">
+        <h2>🖼️ Lector tipo CBR (imágenes)</h2>
+        <p class="hint">
+          CBR normalmente es un RAR con imágenes. Para la prueba, selecciona varias imágenes (páginas).
+        </p>
+
+        <div class="controls">
+          <label class="file">
+            <input id="imgInput" type="file" accept=".cbz,image/*" />
+            <span>Seleccionar CBZ o imágenes</span>
+          </label>
+
+          <button id="sortImgs" class="btn" type="button">Ordenar por nombre</button>
+          <button id="clearImgs" class="btn" type="button">Limpiar</button>
+        </div>
+
+        <div class="readerInfo">
+          <div class="badge">Páginas: <b id="pageCount">0</b></div>
+          <div class="badge">Modo: <b>Scroll vertical</b></div>
+        </div>
+
+        <div id="imgReader" class="imgReader">
+          <div id="imgEmpty" class="empty">
+            Aquí aparecerán tus páginas (imágenes) 📖
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Hecho para pruebas rápidas. Luego lo integras con tu feed / listas / “donde me quedé”.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
